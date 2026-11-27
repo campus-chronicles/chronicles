@@ -1,7 +1,7 @@
 # One Render service serves BOTH the website (/web) and the API (/api).
 services:
   - type: web
-    name: campus-chronicles
+    name: chronicles
     runtime: node
     plan: free
     buildCommand: cd backend && npm install --include=dev && npm run build
