@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Chronicles – Account</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="gate" style="display:grid">
+  <div class="gcard" role="main">
+    <p class="mono gtag" id="a-tag">Account</p>
+    <h1 id="a-title">Campus Chronicles</h1>
+    <p class="glede" id="a-lede"></p>
+    <div id="a-fields" hidden>
+      <div id="a-tokenbox" hidden><label class="lab" for="a-token">Setup token</label><input id="a-token" type="password" autocomplete="off"></div>
+      <div id="a-namebox" hidden><label class="lab" for="a-name">Your name</label><input id="a-name" maxlength="80" value="Jordan Agaba"></div>
+      <label class="lab" for="a-pw">New password (12+ characters)</label>
+      <input id="a-pw" type="password" minlength="12" maxlength="128" autocomplete="new-password">
+      <label class="lab" for="a-pw2">Confirm password</label>
+      <input id="a-pw2" type="password" minlength="12" maxlength="128" autocomplete="new-password">
+      <button class="pill" type="button" id="a-go">Continue</button>
+    </div>
+    <p class="hint" id="a-msg" role="status"></p>
+    <a class="ghost" href="index.html" style="display:block;text-align:center;text-decoration:none">Back to Campus Chronicles</a>
+  </div>
+</div>
+<script src="frontend-sdk/api-config.js"></script>
+<script src="frontend-sdk/api-client.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

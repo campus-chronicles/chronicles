@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Chronicles – Stories from around campus</title>
+<meta name="description" content="Student stories about science, clubs, sports and life on campus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#home">Skip to content</a>
+<nav class="nav" aria-label="Primary"><div class="wrap">
+  <a class="brand" href="#"><i></i>Campus Chronicles</a>
+  <span class="mono" id="guestclock" hidden></span>
+  <button class="navlink" type="button" data-write>✎ Write a story</button>
+  <button class="navlink" type="button" id="account-open" hidden>My account</button>
+  <button class="navlink" type="button" id="admin-open" hidden>✦ Manage</button>
+  <button class="navlink" type="button" id="signout" hidden>Sign out</button>
+</div></nav>
+
+<main class="wrap" id="home">
+  <header class="hero">
+    <h1>Stories from around campus.</h1>
+    <p class="lede">Student writing on science, clubs, sports and everyday school life. Quick reads, written by the people who are here.</p>
+    <button class="pill" type="button" data-write>Write a story</button>
+  </header>
+
+  <section aria-labelledby="stories-h">
+    <div class="head">
+      <div><h2 id="stories-h">Fresh from the oven</h2><p class="count" aria-live="polite"><span class="roll" id="roll"><span>0</span></span><span id="unit">stories</span></p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by topic"><span class="pill-bg" id="chipbg"></span></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty"></p>
+  </section>
+</main>
+<footer class="footer"><p class="mono">© 2026 Campus Chronicles. An independent student publication.</p></footer>
+
+<div id="editor" hidden>
+  <div class="scrim" data-edclose></div>
+  <div class="sheet" id="edsheet" role="dialog" aria-modal="true" aria-label="Write a story" tabindex="-1"></div>
+</div>
+
+<div id="reader" hidden>
+  <div class="scrim" data-close></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="r-title" tabindex="-1"></div>
+</div>
+
+<div id="gate" hidden>
+  <div class="gcard" role="dialog" aria-modal="true" aria-labelledby="g-title">
+    <p class="mono gtag">Welcome</p>
+    <h1 id="g-title">Campus Chronicles</h1>
+    <p class="glede">A student-run board for quick reads on science, clubs, sports and everyday school life. Read what your campus is talking about, and share your own story.</p>
+    <ul class="gfeat"><li>Browse stories by topic</li><li>Write and publish your own</li><li>Like and save your favourites</li></ul>
+    <div id="g-main">
+      <button class="pill" type="button" id="g-signin">Sign in</button>
+      <button class="ghost" type="button" id="g-guest">Browse as guest</button>
+      <p class="hint" id="g-note"></p>
+    </div>
+    <div id="g-form" hidden>
+      <label class="lab" for="g-name">Your name</label>
+      <input id="g-name" maxlength="40" autocomplete="name" placeholder="Name">
+      <label class="lab" for="g-email">Email</label>
+      <input id="g-email" type="email" maxlength="120" autocomplete="email" placeholder="you@school.edu">
+      <label class="lab" for="g-password">Password</label>
+      <input id="g-password" type="password" minlength="12" maxlength="128" autocomplete="current-password" placeholder="At least 12 characters">
+      <p class="hint" id="g-msg" role="status"></p>
+      <button class="pill" type="button" id="g-go">Sign in</button>
+      <button class="ghost" type="button" id="g-create">Create account</button>
+      <button class="ghost" type="button" id="g-forgot">Forgot password?</button>
+      <button class="ghost" type="button" id="g-back">Back</button>
+    </div>
+  </div>
+</div>
+
+<div id="admin" hidden><div class="scrim" data-admin-close></div><section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title"><header class="admin-head"><div><p class="mono">CAMPUS CHRONICLES / CONTROL ROOM</p><h2 id="admin-title">Publication management</h2><p id="admin-rank" class="mono"></p></div><button class="x" type="button" data-admin-close aria-label="Close">×</button></header><nav class="admin-tabs"><button class="admin-tab active" data-tab="overview">Overview</button><button class="admin-tab" data-tab="stories">Stories</button><button class="admin-tab" data-tab="users">People</button><button class="admin-tab" data-tab="activity">Activity</button></nav><div id="admin-content" class="admin-content"></div></section></div>
+
+<script src="frontend-sdk/api-config.js"></script>
+<script src="frontend-sdk/api-client.js"></script>
+<script src="frontend-sdk/backend-mode.js"></script>
+<script src="stories.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
