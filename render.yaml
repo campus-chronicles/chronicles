@@ -1,0 +1,25 @@
+# One Render service serves BOTH the website (/web) and the API (/api).
+services:
+  - type: web
+    name: campus-chronicles
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm install --include=dev && npm run build
+    startCommand: cd backend && npm start      # applies pending DB migrations, then starts the server
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        sync: false                # paste your Neon connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SETUP_TOKEN
+        generateValue: true        # used once for first-time DEV setup
+      - key: RESEND_API_KEY        # optional (email)
+        sync: false
+      - key: MAIL_FROM             # optional (email)
+        sync: false
